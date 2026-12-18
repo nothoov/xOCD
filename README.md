@@ -7,13 +7,19 @@ xOCD is a Windows x64 app for monitoring and tuning NVIDIA GPUs. Capture what li
 > [!IMPORTANT]
 > Get the executable from **Releases**. The copy in the repository file list is older. This guide covers **xOCD 2.1.3**.
 
+**Platform support**  
+xOCD currently runs on 64-bit Windows. There is no native Linux release.
+
 ## First run
 
-1. If you’re updating, close the running copy with **Exit** in the system tray. Download the release asset named **xOCD.exe** and run it. Windows asks for administrator permission.
+1. Run **xOCD.exe** from the latest release. Windows asks for administrator permission. On older versions, use **More → Check for updates → Download and restart**. If you already have an earlier 2.1.3 build, [replace the EXE manually](docs/User-Guide.md#updating-xocd).
 2. Check the selected GPU and wait for **Live**. Press **Ctrl+K** and open **GPU compatibility** to see what your card and driver expose.
 3. For a first measurement, open **Telemetry → What’s limiting my GPU?** and return to your game. Open **View GPU capture** afterward to see which limits were active during the run.
 
 ## What changed in 2.1.3
+
+- **Profiles and startup.** [Import 1.4.25 profiles](docs/User-Guide.md#importing-1425-profiles), check Windows startup settings, and load older RTX 3070 curves that repeated a negative core offset at idle.
+- **Diagnostics.** Switch off **Automatic error reports** in **Settings → General → Diagnostics** to stop automatic report files. Manual Debug Reports remain available.
 
 - **Laptop power.** Some laptops can now use **GPU power cap (watts)** without a board-current sensor. A lower **Enforced** value explains why an applied cap can differ from the driver’s effective limit.
 - **Clocks and curves.** The Core V/F editor recognizes more curve layouts. **Host clock offset** appears when the driver exposes a writable range. Secondary clocks stay clear of the exact negative limit.

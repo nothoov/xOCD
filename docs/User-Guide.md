@@ -16,11 +16,17 @@ xOCD lets you inspect GPU activity, tune the selected NVIDIA GPU and save profil
 3. Press **Ctrl+K** to open **Find and review**. Choose **GPU compatibility** for the selected GPU’s available and unavailable controls. Search for an individual control to see its current state or the reason it is unavailable.
 4. For an extra review before applying dashboard changes, switch the mode to **Guided**. This lasts for the current session.
 
-To update from xOCD, open **More → Check for updates**. If a newer release is available, select **Download and restart**. Finish any edits first. xOCD closes, replaces the executable in its current folder and reopens. This restarts the app only.
+### Updating xOCD
 
-To update manually, exit the tray copy, download the new release asset and replace the old executable at the same location. The 2.1.3 executable is unsigned. You can compare its SHA-256 with the digest shown for the GitHub release asset by running `Get-FileHash -Algorithm SHA256 .\xOCD.exe` in PowerShell from the download folder. Stop if the hashes differ.
+From an older release, open **More → Check for updates** and choose **Download and restart**. Finish your edits first. xOCD replaces the executable in its current folder and opens the updated app. Only the app restarts.
 
-If you already installed the first 2.1.3 build before the relaunch fix, use the manual method once. The updater only offers higher version numbers. If an older portable install closes without updating, replace the EXE beside your existing `portable.txt` and keep the `Data` folder in place.
+If you downloaded 2.1.3 before these fixes, the version check will say you’re up to date. The public version stayed at 2.1.3. Replace the file once using the steps below. The same steps work if an older portable updater closes without replacing the file.
+
+1. Right-click the tray icon and choose **Exit**. Make sure you know which copy your shortcut opens.
+2. Download [xOCD.exe from Releases](https://github.com/nothoov/xOCD/releases/latest/download/xOCD.exe). For a manual check, run `Get-FileHash -Algorithm SHA256 .\xOCD.exe` in PowerShell from its folder. Compare the result with the GitHub asset digest. Stop if the values differ. The EXE is unsigned.
+3. Replace the old **xOCD.exe** in the same folder. Keep any existing `portable.txt` and `Data` folder. Open the replacement and check that **More** shows **xOCD 2.1.3**.
+
+### Changing themes
 
 The location of controls varies by theme. **Ctrl+K** works across layouts. To change the layout, open **Settings → General → Choose theme**, select a preview and choose **Apply theme**. **Cancel** leaves the current theme in place.
 
@@ -125,6 +131,23 @@ Save a profile after verifying the applied settings. Profiles belong to the curr
 - For automatic switching, choose **Add app**, select the application and assign a profile. Set **After assigned apps close** as well. The first matching assignment wins. Keep xOCD running or in the tray.
 - Under **Settings → General → Startup**, choose a **Startup profile** only after testing it manually. Hold **Shift** while launching xOCD to bypass the startup profile with the default shortcut. Check **Settings → Shortcuts** if you changed it.
 
+### Importing 1.4.25 profiles
+
+1. Select the destination GPU and wait for its name and VBIOS to appear. Open **Settings → Profiles → Import profiles…**.
+2. Enter `%LOCALAPPDATA%\synVolt\Profiles` in the file picker’s address bar. Choose the original profile JSON files, such as `Gaming.json`. The `.hardware-scoped-v1` file in the newer xOCD folder is a migration marker. It contains no profile values.
+3. Select the names to import and confirm the destination GPU and VBIOS. Review any overwrite prompt. Importing leaves the original files in place and does not apply settings.
+4. Use **Load for editing** and **Preview changes**. Older standalone profiles can restore offsets and fixed fan settings. The 1.4.25 format did not record the GPU identity or individual V/F points. Recreate missing points manually and review any high-risk controls before applying.
+
+### Older core curves
+
+If a profile repeats the negative core offset across all points, some idle frequencies may fall below zero. For the recognized 127-point legacy layout, xOCD keeps those idle points at their live values and rechecks them after applying the core offset. A saved high-frequency plateau is retained. If the old file lacks the plateau, recreate it in **V/F Curve**, verify under load, and save a new copy before enabling it at sign-in.
+
+### Starting with Windows
+
+Keep **xOCD.exe** in a permanent folder and open it there. In **Settings → General → Startup**, enable **Start with Windows** and check **Startup delay (seconds)**. At the next sign-in, wait for that delay, then check the tray if **Start minimized to tray** is on. **Apply startup profile, then exit** closes the app after a successful apply.
+
+If it still fails, open xOCD manually and check the startup status. Current builds use a scheduled task for elevated startup. An old entry in Task Manager alone cannot confirm that the scheduled task is working. If you moved the EXE, launch it from the new location so xOCD can check the saved registration.
+
 ### Shortcuts
 
 Open **Settings → Shortcuts** to assign **Toggle Boost lock**. It starts unassigned. Use a modifier with the key and check for conflicts with profiles, games and other apps. The shortcut acts on the selected GPU. Check the Boost state before starting a test and release the lock when you finish. A locked clock can affect idle power.
@@ -169,5 +192,7 @@ Before removing the app, disable any startup profile, return software-controlled
 | The GPU goes offline | Wait for reconnection. Press **F5** to refresh controls. Verify the selected GPU and review retained edits before applying anything. |
 | The driver resets or the screen goes black after a change | Stop the test. After recovery, bypass any startup profile and inspect the active settings. If xOCD says restoration could not be verified, follow its restart prompt before further tuning. |
 | Overseer stops updating | Check for **PAUSED** or **REPLAY** first. For a monitoring error, try **More → Restart monitoring engine**. |
+
+To stop automatic error files, open **Settings → General → Diagnostics** and turn off **Automatic error reports**. This keeps errors visible and leaves existing reports, recovery records and manual reports available. The **Change folder** button controls the destination. Choosing a folder checks that Windows can write to it.
 
 For a short support message, open **Ctrl+K → Support summary → Copy summary**. For detailed diagnostics, choose **Settings → General → Diagnostics → Debug Report** while the affected GPU is selected. Include the action that triggered the issue and the displayed message. Review the report for identifiers and local paths before sharing it.
