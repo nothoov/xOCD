@@ -87,6 +87,8 @@ Several values describe different stages of power control. Read the label and un
 
 For example, a laptop could show a **145 W** TGP ceiling, a **130 W** applied cap, **Enforced 115 W** and **90 W** board power. The first two describe limits you can request. The driver currently enforces 115 W, and the workload is drawing 90 W. These example numbers are for interpretation only.
 
+When matching readings are available, the command-line reports from `--status` and `--native-tuning-read-only` include `NativeWattCapComparison`. It shows the requested and enforced limits in watts and whether the driver enforces a lower value.
+
 Raising an independent cap leaves the ordinary target unchanged. Laptop power policy can keep the effective ceiling lower. A missing **Enforced** label alone cannot confirm that the GPU can reach the requested wattage. Use a capture under load to check.
 
 If the percentage slider shows **Budget active**, use **Use power limit** when available to release the watt budget. Wait for confirmation, then adjust the percentage and select **Apply changes**. If the driver provides neither control, use **GPU compatibility** to check why.
@@ -119,11 +121,20 @@ Keep xOCD running for a software curve. To hand the fans back to automatic contr
 
 The original limits are the recorded baseline. If **Use current BIOS** is available for an existing Direct BIOS override, it records that active configuration as your starting point. A baseline adopted this way may already include changes. Read **Status details** before deciding whether to keep it.
 
+### Host clock in XOC Limits
+
+Look under **Clock offsets** for **Host**. On eligible Ampere and Ada GPUs, xOCD checks the selected card’s Direct BIOS clock table and compares both bounds with two driver readings. A maximum of **0 MHz** means the positive offset is locked. If the row is missing, xOCD could not verify support. RTX 50 cards do not use this older Host table.
+
+1. Note the original minimum and maximum. To enable the offset slider, set a positive **Max**. The reference describes the field’s numeric capacity. It is not a recommended clock.
+2. Choose **Save XOC Limits**. Save your work, restart the GPU or Windows and select **Refresh limits**.
+3. Look for **Host clock offset** in Tuning. It appears only if the running driver exposes a positive writable range. Changing a bound alone does not overclock the GPU.
+4. To undo the change, set any live Host offset back to zero and apply it. Restore the original Host bounds, save and restart again. **Restore original limits** rolls back the entire managed override.
+
 ### What changes with each firmware control?
 
 - **TGP floor**, **TGP boot default** and **TGP ceiling** define the minimum, startup target and maximum board power target. On supported laptops, **Notebook base TGP** is a separate firmware value.
-- **NVVDD power threshold** applies to the core rail. The **Row 16** label identifies a specific supported board layout. **PCIe slot power** applies to the slot’s 12 V input. Each control has its own limit.
-- **NVVDD PWM offset** and **MSVDD PWM offset**, where available, are experimental voltage calibration controls. They appear only on supported RTX 50 firmware with matching paired regulator entries and driver 621.47. They affect the selected rail across power states, including idle. A positive offset can raise delivered voltage. A negative offset can cause instability even at idle. The commanded voltage can look unchanged even when the delivered voltage changes. Check the rail’s ADC readings in **Telemetry** after restart. **0 mV** restores the stock calibration for that rail only. Leave these settings at stock if you are learning to tune. If the required rail readings are missing, leave the calibration unchanged.
+- **NVVDD power threshold** applies to the core rail. For a verified paired policy, a request above its stored maximum also raises that ceiling after confirmation. This can damage the voltage regulator even below the board power limit. Leave it at stock unless you understand the hardware risk. The **Row 16** label identifies a specific supported board layout. **PCIe slot power** applies to the slot’s 12 V input. Each control has its own limit.
+- **NVVDD PWM offset** and **MSVDD PWM offset**, where available, are experimental voltage calibration controls. They appear only on supported RTX 50 firmware with a recognized regulator and a verified original calibration. xOCD updates a matching companion entry together with its primary. The displayed range follows the regulator grid and can include values that permanently damage the GPU. They affect the selected rail across power states, including idle. A positive offset can raise delivered voltage. A negative offset can cause instability even at idle. The commanded voltage can look unchanged even when the delivered voltage changes. Check the rail’s ADC readings in **Telemetry** after restart. **0 mV** restores the stock calibration for that rail only. Leave these settings at stock if you are learning to tune. If the required rail readings are missing, leave the calibration unchanged.
 
 ## Profiles
 

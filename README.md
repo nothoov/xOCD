@@ -22,7 +22,7 @@ xOCD currently runs on 64-bit Windows. There is no native Linux release.
 - **Diagnostics.** Switch off **Automatic error reports** in **Settings → General → Diagnostics** to stop automatic report files. Manual Debug Reports remain available.
 
 - **Laptop power.** Some laptops can now use **GPU power cap (watts)** without a board-current sensor. A lower **Enforced** value explains why an applied cap can differ from the driver’s effective limit.
-- **Clocks and curves.** The Core V/F editor recognizes more curve layouts. **Host clock offset** appears when the driver exposes a writable range. Secondary clocks stay clear of the exact negative limit.
+- **Clocks and curves.** The Core V/F editor recognizes more curve layouts. On supported RTX 30 and 40 cards, **XOC Limits → Host** sets the offset range. After restart, **Host clock offset** appears when the driver confirms a positive, writable maximum. Secondary clocks stay clear of the exact negative limit.
 - **XOC Limits.** Eligible RTX 50 boards gain experimental NVVDD and MSVDD PWM offsets. **Discard pending** can cancel a verified Direct BIOS change before activation.
 - **Telemetry and shortcuts.** GPC voltage bars show how each cluster compares with the requested core voltage. **Toggle Boost lock** is available as an optional shortcut.
 
