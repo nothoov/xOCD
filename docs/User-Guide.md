@@ -4,15 +4,17 @@
 
 xOCD lets you inspect GPU activity, tune the selected NVIDIA GPU and save profiles. You can use **Telemetry** and **Overseer** without changing any GPU settings.
 
-[First launch](#first-launch) · [Find a limit](#find-a-limit) · [Tuning](#tuning) · [Power](#power) · [Curves](#curves) · [XOC Limits](#xoc-limits) · [Profiles](#profiles) · [Per-pin monitoring](#per-pin-monitoring) · [Overseer](#overseer) · [Display and phone controls](#display-and-phone-controls) · [Troubleshooting](#troubleshooting)
+[First launch](#first-launch) · [Updating](#updating-xocd) · [Find a limit](#find-a-limit) · [Tuning](#tuning) · [Power](#power) · [Shunt multiplier](#shunt-multiplier) · [Curves](#curves) · [XOC Limits](#xoc-limits) · [Profiles](#profiles) · [Command line](#command-line) · [Per-pin monitoring](#per-pin-monitoring) · [Overseer](#overseer) · [Display and phone controls](#display-and-phone-controls) · [Troubleshooting](#troubleshooting) · [Getting support](#getting-support)
 
 > [!WARNING]
 > Incorrect settings can cause instability, lost work or hardware damage. Save your work and record your starting values. Keep automatic profile application off while testing.
 
+*Screenshots show offline previews with simulated GPU readings. Live values and available controls vary by system.*
+
 ## First launch
 
 1. On 64-bit Windows, save **xOCD.exe** in a folder where you plan to keep it. If an older copy is running, right-click its notification area icon and choose **Exit**. Closing the window can leave xOCD running in the tray.
-2. Open **xOCD.exe**. Windows asks for administrator permission. Confirm the GPU name and driver in the header and wait for live readings. On a multi-GPU system, use the GPU selector before loading a profile or editing controls.
+2. Open **xOCD.exe**. Windows asks for administrator permission. Read the tuning warning. Confirm the GPU name and driver in the header and wait for live readings. On a multi-GPU system, use the GPU selector before loading a profile or editing controls.
 3. Press **Ctrl+K** to open **Find and review**. Choose **GPU compatibility** for the selected GPU’s available and unavailable controls. Search for an individual control to see its current state or the reason it is unavailable.
 4. For an extra review before applying dashboard changes, switch the mode to **Guided**. This lasts for the current session.
 
@@ -22,26 +24,36 @@ From **2.1.0 through 2.1.2**, open **More → Check for updates** and choose **D
 
 **Upgrading from 1.4.25?** Its updater still checks the retired synVolt address. Follow the manual steps below, then [import your profiles](#importing-1425-profiles). Keep your existing profile files until you have reviewed the imported settings.
 
-If you downloaded 2.1.3 before these fixes, the version check will say you’re up to date. The public version stayed at 2.1.3. Replace the file once using the steps below. Use these steps for any older version that cannot find an update or closes before replacing the file.
+**Already on 2.1.3?** The updater compares version numbers, so it can report that an earlier copy of 2.1.3 is up to date. Replace the file manually once. These steps also work if an older updater cannot find the release or closes before replacing the file.
 
 1. Right-click the tray icon and choose **Exit**. Make sure you know which copy your shortcut opens.
-2. Download [xOCD.exe from Releases](https://github.com/nothoov/xOCD/releases/latest/download/xOCD.exe). For a manual check, run `Get-FileHash -Algorithm SHA256 .\xOCD.exe` in PowerShell from its folder. Compare the result with the GitHub asset digest. Stop if the values differ. The EXE is unsigned.
-3. Replace the old **xOCD.exe** in the same folder. Keep any existing `portable.txt` and `Data` folder. Open the replacement and check that **More** shows **xOCD 2.1.3**.
+2. Download [xOCD.exe from Releases](https://github.com/nothoov/xOCD/releases/latest/download/xOCD.exe) into a separate folder. The EXE is unsigned. Check the download using the command below before replacing your copy.
+3. Replace the old **xOCD.exe** in its original folder. Keep any existing `portable.txt` and `Data` folder. Open the replacement and check that **More** shows **xOCD 2.1.3**.
+
+**Which copy of 2.1.3 do I have?** To check either your installed copy or the download, open PowerShell in the folder containing that file and run the following command.
+
+```powershell
+(Get-FileHash -Algorithm SHA256 .\xOCD.exe).Hash
+```
+
+Compare the result with the SHA-256 at the bottom of the [2.1.3 release notes](https://github.com/nothoov/xOCD/releases/tag/2.1.3). Letter case does not matter. An installed copy with a matching hash is current. If a fresh download differs, stop and check the download link.
 
 ### Changing themes
 
-The location of controls varies by theme. **Ctrl+K** works across layouts. To change the layout, open **Settings → General → Choose theme**, select a preview and choose **Apply theme**. **Cancel** leaves the current theme in place.
+The location of controls varies by theme. **Ctrl+K** works across layouts. Under **Settings → General → Choose theme**, preview any of the six built-in themes and choose **Apply theme**. **Cancel** leaves the current theme in place. The main window remembers its size, position and maximized state, adjusting to the available monitor area when you reopen it.
 
 <details>
-<summary>See the theme picker and Day Drifter dashboard</summary>
+<summary>See the theme picker and Command Center dashboard</summary>
 
-![xOCD theme picker with a Day Drifter preview](../assets/theme-picker.png)
+![xOCD theme picker with a Command Center preview](../assets/theme-picker.png)
 
 This preview uses simulated sensor values. A live card may offer different controls.
 
 </details>
 
 ## Find a limit
+
+![Telemetry with the What’s limiting my GPU button beside the sensor search field](../assets/telemetry.png)
 
 Start with a repeatable scene in a game or benchmark. Keep resolution, graphics settings, frame limits and the test scene the same for each run.
 
@@ -50,11 +62,22 @@ Start with a repeatable scene in a game or benchmark. Keep resolution, graphics 
 3. Expand **Load timeline and time by limit** when available. Look for repeated limits during the busy parts of the run. Check clocks, board power and temperatures alongside the reported reason. A single flag does not identify a faulty component.
 4. Use **Copy report** and paste the result into your notes. Choose **Capture again** for a second run, then open the finished capture and choose **Compare**. **Older** and **Newer** move between retained captures.
 
-**Reading individual sensors.** Search in **Telemetry**, then right-click a reading for **Pin to top** or **Sensor alert...**. **Favorites** filters the list to pinned readings. **Refresh** rescans while retaining statistics. **Reset stats** starts the statistics and elapsed timer over. A dash means a current reading is unavailable, even when historical values remain visible.
+Search in **Telemetry**, then right-click a reading for **Pin to top** or **Sensor alert...**. **Favorites** filters the list to pinned readings. **Refresh** rescans while retaining statistics. **Reset stats** starts the statistics and elapsed timer over. A dash means a current reading is unavailable, even when historical values remain visible.
+
+Under **Settings → General → Telemetry**, use **Polling rate (ms)** to set the interval between readings. Turn on **Log readings to CSV** to record samples, then turn it off when finished. Check **Pause in background** if you need readings while another app has focus.
 
 On GPUs with voltage readings for individual graphics processing clusters (GPCs), search for **voltage delta**. The small bar beside each GPC shows its corrected voltage minus the requested NVVDD voltage. Left is below the request and right is above it. Each half spans 50 mV. Use the number for the exact delta, especially when the bar reaches an edge. This scale describes the display and sets no warning threshold.
 
 ## Tuning
+
+<details>
+<summary>See the tuning controls in Day Drifter</summary>
+
+![Day Drifter tuning page with Core, Fabric, MSVDD, Memory and Power controls](../assets/tuning.png)
+
+The switches and input fields show the controls exposed for this preview. Press **Ctrl+K** to check availability on your own GPU.
+
+</details>
 
 Open **Tuning** or **Dashboard**, depending on your theme. Enable one control, enter a value, then check **Ctrl+K → Pending changes**. Select **Apply changes** when you are ready to send the request. Read the status and compare the result with the same workload before changing anything else.
 
@@ -62,9 +85,15 @@ Open **Tuning** or **Dashboard**, depending on your theme. Enable one control, e
 | --- | --- |
 | **Core clock offset** | Changes the core frequency request. Check the clock actually reached under load and the performance of the same scene. |
 | **Memory clock offset** | Changes the memory clock request. Compare performance and check for visual errors or driver resets. An accepted value alone cannot establish stability. |
-| **XBAR**, **SYS**, **Video** and **Host clock offset** | Separate clock domains, shown when supported. For these controls, the lowest negative setting stops 1 MHz above the driver’s lower bound. |
+| **XBAR**, **SYS**, **Video** and **Host clock offset** | Each clock domain has its own offset where supported. The lowest negative setting stops 1 MHz above the driver’s lower bound. [Host](#host-clock-in-xoc-limits) needs a writable positive range. |
+| **GPU clock range** | Sets a minimum and maximum clock request in MHz. Review any existing curve or point lock first. |
+| **MSVDD clock ratio** | Check the range reported for the selected GPU before changing the memory rail’s clock ratio. |
 | **NVVDD voltage range** and **MSVDD voltage range** | Request a voltage window for the selected rail. A displayed **Driver floor** means the effective minimum remains higher than the requested minimum. |
 | **Voltage boost** | Check the pending-changes review for a conflict with an existing voltage ceiling before applying. |
+| **NVVDD current limit** and **MSVDD current limit** | These overcurrent protection (OCP) settings apply to the core and memory rails respectively. Check the units in amps and the original limits. |
+| **Thermal inputs** | A fixed input replaces a sensor reading used by the driver and can affect cooling. Leave it at the default for normal use. A temperature target is a separate control. |
+
+Under **Settings → General → Voltage & current**, **Voltage range**, **Extend live offsets** and **OCP limits** affect the available tuning ranges. **Voltage range (automatic)** means xOCD detected a verified stock range. The available range still depends on your GPU and driver. If a switch reverts, read the save message before trying again.
 
 Right-click a changed control and choose **Undo pending change** to revert that edit. **Discard** drops pending edits. **Undo** can reverse a previous verified operation when the same GPU state is still available. **Reset** or **Reset all** requests driver defaults for live controls and curves. Firmware overrides have a separate restore action.
 
@@ -93,6 +122,18 @@ Raising an independent cap leaves the ordinary target unchanged. Laptop power po
 
 If the percentage slider shows **Budget active**, use **Use power limit** when available to release the watt budget. Wait for confirmation, then adjust the percentage and select **Apply changes**. If the driver provides neither control, use **GPU compatibility** to check why.
 
+### Shunt multiplier
+
+Leave **1.00** on an unmodified GPU. If a hardware shunt modification makes the board report less power than it draws, you can correct the displayed readings for that GPU.
+
+1. Select the GPU. Open **Settings → General → Telemetry → Shunt multiplier** or search for **Shunt multiplier** with **Ctrl+K**. The button shows the current factor.
+2. Enter the known correction factor from **1.00** to **10.00** with up to two decimal places and choose **Save**. Set it back to **1.00** to turn off correction.
+3. Check the multiplier in the window title. For example, a factor of **2.00** displays a supported 90 W reading as 180 W.
+
+![General settings with the Shunt multiplier button below Polling rate in the Telemetry section](../assets/settings.png)
+
+The correction scales supported board power, input current, displayed power limits and session energy. Hardware limits, tuning requests, saved profiles, diagnostic reports, command-line output and the in-game OSD keep their original values.
+
 ## Curves
 
 **Voltage curve** appears as **V/F Curve** in some themes. Select the rail and clock domain first. Each graph keeps its own draft. Use the mouse wheel to zoom, right-drag to pan and **F** to fit the graph. With a point selected, **Set point** stages a frequency and **Set offset** stages an offset for the selection.
@@ -107,7 +148,9 @@ Keep xOCD running for a software curve. To hand the fans back to automatic contr
 
 ## XOC Limits
 
-**XOC Limits** is the advanced firmware override window. Direct BIOS stores an override for the NVIDIA driver to load at initialization. This workflow leaves the physical ROM on the card intact. Closing xOCD or deleting its EXE leaves the stored override in place. Available rows depend on the selected GPU, its firmware and the driver. A **Max reference** is a reference value, never a recommendation or a stability guarantee.
+**XOC Limits** is the advanced firmware override window. Direct BIOS stores an override for the NVIDIA driver to load at initialization. The physical ROM on the card stays intact. Closing xOCD, replacing the EXE or deleting it leaves the stored override in place.
+
+Inspect the rows before editing. Some cards offer only power controls. When xOCD cannot verify a firmware entry against the selected GPU and driver, the edit stays unavailable. A **Max reference** describes a field limit. It gives no indication of a safe operating value.
 
 1. Choose **Refresh limits**. Check the GPU name, active value and proposed change. Hover over a row to read its purpose and availability.
 2. **Save XOC Limits** stores the override. Save any open work before using **Restart GPU** or restarting Windows. The display can briefly go blank.
@@ -123,7 +166,7 @@ The original limits are the recorded baseline. If **Use current BIOS** is availa
 
 ### Host clock in XOC Limits
 
-Look under **Clock offsets** for **Host**. On eligible Ampere and Ada GPUs, xOCD checks the selected card’s Direct BIOS clock table and compares both bounds with two driver readings. A maximum of **0 MHz** means the positive offset is locked. If the row is missing, xOCD could not verify support. RTX 50 cards do not use this older Host table.
+Look under **Clock offsets** for **Host**. On eligible Ampere and Ada GPUs the firmware row can appear even while the live slider is locked. A maximum of **0 MHz** means the positive offset is locked. This Direct BIOS control uses an older clock table and cannot unlock Host on an RTX 5080.
 
 1. Note the original minimum and maximum. To enable the offset slider, set a positive **Max**. The reference describes the field’s numeric capacity. It is not a recommended clock.
 2. Choose **Save XOC Limits**. Save your work, restart the GPU or Windows and select **Refresh limits**.
@@ -133,15 +176,39 @@ Look under **Clock offsets** for **Host**. On eligible Ampere and Ada GPUs, xOCD
 ### What changes with each firmware control?
 
 - **TGP floor**, **TGP boot default** and **TGP ceiling** define the minimum, startup target and maximum board power target. On supported laptops, **Notebook base TGP** is a separate firmware value.
-- **NVVDD power threshold** applies to the core rail. For a verified paired policy, a request above its stored maximum also raises that ceiling after confirmation. This can damage the voltage regulator even below the board power limit. Leave it at stock unless you understand the hardware risk. The **Row 16** label identifies a specific supported board layout. **PCIe slot power** applies to the slot’s 12 V input. Each control has its own limit.
-- **NVVDD PWM offset** and **MSVDD PWM offset**, where available, are experimental voltage calibration controls. They appear only on supported RTX 50 firmware with a recognized regulator and a verified original calibration. xOCD updates a matching companion entry together with its primary. The displayed range follows the regulator grid and can include values that permanently damage the GPU. They affect the selected rail across power states, including idle. A positive offset can raise delivered voltage. A negative offset can cause instability even at idle. The commanded voltage can look unchanged even when the delivered voltage changes. Check the rail’s ADC readings in **Telemetry** after restart. **0 mV** restores the stock calibration for that rail only. Leave these settings at stock if you are learning to tune. If the required rail readings are missing, leave the calibration unchanged.
+- **NVVDD power threshold** applies to the core rail. xOCD reads the default and ceiling from the active firmware profile. Each missing value comes from the base policy. This firmware profile is separate from your saved xOCD tuning profiles. **Row 16** identifies a specific supported board layout.
+- For a verified paired power policy, a request above its stored maximum also raises that ceiling after confirmation. Raising the threshold can damage the regulator even below the board power limit. Leave it at stock unless you understand the hardware risk.
+- **Board input current** controls the current ceiling in amps. When paired entries have different defaults, changing the shared ceiling preserves each default. **PCIe slot power** separately limits the slot’s 12 V input in watts.
+
+### PWM offsets
+
+**NVVDD PWM offset** and **MSVDD PWM offset** are experimental Direct BIOS calibration controls for supported RTX 50 layouts. Each rail needs a recognized regulator and a verified original calibration. The editor offers whole millivolt values aligned to that regulator’s step. xOCD updates a matching companion entry along with its primary when present.
+
+> [!WARNING]
+> Calibration affects idle and load states. A higher offset can damage the GPU and a lower offset can cause instability even at idle. The requested voltage can stay the same while the delivered voltage changes. Leave calibration at stock if you cannot verify the rail’s measured voltage.
+
+After saving and restarting the GPU or Windows, check the active offset in **XOC Limits** and the rail’s ADC voltage reading in **Telemetry**. To restore one rail’s original calibration, set that rail to **0 mV**, save, restart and verify again. Live voltage offsets and command-line tuning do not change PWM calibration.
 
 ## Profiles
 
-Save a profile after verifying the applied settings. Profiles belong to the current GPU and VBIOS library. **Load for editing** stages a profile for review. **Preview changes** shows differences. **Apply profile** requests the saved settings. Right-click a numbered slot to assign a profile.
+Profiles belong to the selected GPU and VBIOS. After verifying the applied settings, open **Settings → Profiles**, enter a name and choose **Save current profile**. Saving records applied values and leaves pending edits separate. Check **Include V/F curves** if available and you want to save the curve points.
+
+### Dashboard slots and tray profiles
+
+Right-click a numbered dashboard slot and choose a saved name to assign it. There are five slots per GPU and VBIOS. **Clear slot assignment** frees the slot and keeps the saved profile.
+
+| What you want to do | Action |
+| --- | --- |
+| Inspect differences | Right-click the slot and choose **Preview changes…**. The preview is a snapshot. Reopen it if settings change. |
+| Review or edit before applying | Click the assigned slot, choose **Stage for review** from its menu or use **Load for editing** in profile details. Check **Ctrl+K → Pending changes** before selecting **Apply changes**. |
+| Apply the saved settings immediately | Choose **Apply saved profile now** from the slot menu, **Apply profile** in profile details or a name under **Profiles** on the tray icon’s menu. |
+
+The tray checkmark shows which profile you successfully applied in this session. Previewing or staging a profile leaves it unapplied. If the selected GPU, saved file or applied state changes, the checkmark can disappear.
+
+### Backups and automatic switching
 
 - Under **Settings → Profiles**, use **Export profiles…** for a backup. **Import profiles…** lets you review the destination library before importing.
-- For automatic switching, choose **Add app**, select the application and assign a profile. Set **After assigned apps close** as well. The first matching assignment wins. Keep xOCD running or in the tray.
+- For automatic switching, choose **Add app**, select the application and assign a profile. A full path matches that exact executable. A filename matches that name in any folder. Set **After assigned apps close** as well. The first matching assignment wins. Keep xOCD running or in the tray.
 - Under **Settings → General → Startup**, choose a **Startup profile** only after testing it manually. Hold **Shift** while launching xOCD to bypass the startup profile with the default shortcut. Check **Settings → Shortcuts** if you changed it.
 
 ### Importing 1.4.25 profiles
@@ -159,11 +226,60 @@ If a profile repeats the negative core offset across all points, some idle frequ
 
 Keep **xOCD.exe** in a permanent folder and open it there. In **Settings → General → Startup**, enable **Start with Windows** and check **Startup delay (seconds)**. At the next sign-in, wait for that delay, then check the tray if **Start minimized to tray** is on. **Apply startup profile, then exit** closes the app after a successful apply.
 
-If it still fails, open xOCD manually and check the startup status. Current builds use a scheduled task for elevated startup. An old entry in Task Manager alone cannot confirm that the scheduled task is working. If you moved the EXE, launch it from the new location so xOCD can check the saved registration.
+If it still fails, open xOCD manually and check **Startup details…** when available. xOCD uses a scheduled task for elevated startup. An old entry in Task Manager alone cannot confirm that the scheduled task is working. If you moved the EXE, launch it from the new location so xOCD can check the saved registration.
 
 ### Shortcuts
 
-Open **Settings → Shortcuts** to assign **Toggle Boost lock**. It starts unassigned. Use a modifier with the key and check for conflicts with profiles, games and other apps. The shortcut acts on the selected GPU. Check the Boost state before starting a test and release the lock when you finish. A locked clock can affect idle power.
+Open **Settings → Shortcuts** and search for **Toggle Boost lock**. It starts unassigned. Select the field and press a key combination with a modifier. **Esc** cancels. The shortcut acts on the selected GPU. Check the Boost state before starting a test and release the lock when you finish. A locked clock can affect idle power.
+
+For quick profile changes, use **Settings → Profiles → Profile shortcuts** to pair up to four profiles with key combinations. Check for conflicts with other shortcuts, games and background apps.
+
+## Command line
+
+Open PowerShell as administrator in the folder containing **xOCD.exe**. The following examples only read information or preview a change.
+
+```powershell
+.\xOCD.exe --help | Out-Host
+.\xOCD.exe --version | Out-Host
+.\xOCD.exe --list-gpus | Out-Host
+.\xOCD.exe --gpu 0 --controls | Out-Host
+.\xOCD.exe --gpu 0 --core 0 --dry-run | Out-Host
+```
+
+Use **`--list-gpus`** to confirm the name, index, driver and VBIOS. The default index is **0**. For a script, pass the exact `adapter_id` from the list with `--gpu-id`. The ID takes precedence over `--gpu` if both are present.
+
+**`--controls`** returns JSON with the selected GPU’s supported flags, values, field units and ranges. Look for available thermal inputs, curves and rail offsets there. Use `--status` by itself for the separate diagnostic report. The shunt multiplier leaves these values unchanged.
+
+> [!WARNING]
+> **A tuning request writes immediately unless you include `--dry-run`.** A preview checks the request against current capabilities. Only an actual apply can confirm driver acceptance, and acceptance cannot establish stability. Direct BIOS edits are available only in **XOC Limits**.
+
+Before scripting changes, open the desktop app and review the startup warning. Scripted writes require the saved **I understand, don’t show again** choice. Exit xOCD from the tray before writing. Check the result after each command. If a command fails, read the error and verify the GPU state before retrying.
+
+### Tuning options
+
+You can combine ordinary settings in one command. Run saved profiles, regional curves, live rail offsets and Boost lock as separate commands. Quote comma-separated values in PowerShell. Use a decimal point and omit unit suffixes.
+
+| Setting | Flags and input units |
+| --- | --- |
+| Clock offsets | `--core`, `--mem`, `--xbar-offset`, `--sys-offset`, `--video-offset`, `--host-offset` in MHz |
+| GPU clock range | `--clock-range "MIN,MAX"` in MHz or `--clock-range default` |
+| Voltage demand | `--core-vdemand`, `--xbar-vdemand`, `--sys-vdemand`, `--video-vdemand` in mV |
+| Voltage windows | `--nvvdd "MIN,MAX"` or `--msvdd "MIN,MAX"` in mV. Use `--xoc` for supported extended rail requests. |
+| Power mode | Choose one of `--power` in percent, `--power-cap-watts` in watts with up to three decimal places or `--return-to-percentage` with no value. |
+| Voltage boost and clock ratio | `--boost` in percent and `--msvdd-clock-ratio` with up to four decimal places |
+| Current limits | `--nvvdd-ocp` (alias `--core-ocp`) and `--msvdd-ocp` (alias `--mem-ocp`) in amps |
+| Thermal inputs | `--thermal-input-0` through `--thermal-input-5` in °C or `default`. A fixed value replaces a sensor input and can affect cooling. |
+| Boost lock | `--boost-lock on` or `--boost-lock off` |
+| Live rail offsets | `--nvvdd-offsets` and `--msvdd-offsets` accept `"VMIN,REL,ALT"` or `"VMIN,REL,ALT,OV"` in signed mV on verified rails. PWM calibration stays separate. |
+| Saved profile | `--profile "Name"` matches one saved name for this GPU and VBIOS. Use the desktop for software fan curves, memory V/F graphs or overlapping clock locks and core curves. |
+
+The JSON fields can use different units from command inputs. For example, a power cap can be reported in milliwatts while `--power-cap-watts` takes watts. Read the field unit before using a reported number.
+
+### Regional V/F curves
+
+1. Read an available curve with `--vf-curve xbar`, `--vf-curve sys` or `--vf-curve video`. Copy the desired `key` values from the result. Keys use the format `program:voltage_uv`.
+2. Add either `--vf-offset` with an offset in MHz or `--vf-reset` to clear offsets. To limit the edit, pass a quoted, comma-separated list of keys with `--vf-points`. **Omitting the keys targets the entire selected domain.**
+3. Include `--dry-run` and inspect the resulting points first. Curve results report frequencies in kHz. Read the curve again if a key is unknown or the GPU changes.
 
 ## Per-pin monitoring
 
@@ -191,21 +307,30 @@ For an intermittent issue, choose **More → Start recording**, reproduce it, th
 
 - **On-screen display.** Under **Settings → General**, turn on **Enable OSD** and open **OSD Editor** to choose readings and position them. Choose **Save changes**. The overlay follows the focused game. The default shortcuts are **Ctrl+Shift+F10** for the OSD and **Ctrl+Shift+F9** for the in-game dashboard.
 - **Phone Control.** Connect your phone and PC to the same trusted local network. Open **Settings → General → Phone Control**, choose **Enable phone control**, scan the QR code and enter the pairing code. Approve the request on the PC. Keep xOCD running. For a lost or replaced phone, right-click it under **Paired phones** and choose **Forget this phone**.
-- **Preferences.** General settings save automatically. Check the save status. Use **When closing xOCD** to choose tray or exit behavior. The **Show What’s New after updates** switch is under **Startup**.
+- **Preferences.** General settings save automatically. Check the save status. Under **Window & controls**, use **When closing xOCD** to choose tray or exit behavior and **Profile details view** to choose **Details** or **Profile Manager**. **Startup** contains **Disable check for updates at startup** and **Show What’s New after updates**.
 
 ## Troubleshooting
 
 Before removing the app, disable any startup profile, return software-controlled fans to automatic control and verify any Direct BIOS restoration you intend to keep. Exit any active workload first. Use **Uninstall xOCD** in Settings to review the cleanup options.
 
-
 | Symptom | First check |
 | --- | --- |
 | A control is missing | Check **Ctrl+K → GPU compatibility** and the dashboard’s **Hidden controls**. For firmware rows, use **XOC Limits → Status details**. |
+| Host appears in XOC Limits but has no slider | Confirm the active maximum after restart. Tuning needs a writable positive range from the running driver. |
+| A saved firmware change seems to have no effect | Check **Refresh limits** and **Status details** for a pending restart. Follow [Cancel or restore](#cancel-or-restore) if you want to roll it back. |
+| Board power differs from the OSD or a report | Check the selected GPU’s [shunt multiplier](#shunt-multiplier). Set it to **1.00** to compare unscaled readings. |
+| A profile is missing or a slot looks empty | Check the selected GPU and VBIOS, then the saved names under **Settings → Profiles**. An assigned slot stages changes when clicked. |
+| A command reports an unavailable control | Run `--list-gpus`, then `--controls` for that adapter. Check field units and use `--dry-run` before retrying. |
+| The updater says an earlier copy of 2.1.3 is current | Follow the [manual update steps](#updating-xocd) and verify the file digest. |
 | Readings show dashes | Check **Pause live telemetry**, **Pause in background**, the search field, **Favorites** and **Hidden**. Resume polling and wait for a fresh sample. |
 | The GPU goes offline | Wait for reconnection. Press **F5** to refresh controls. Verify the selected GPU and review retained edits before applying anything. |
 | The driver resets or the screen goes black after a change | Stop the test. After recovery, bypass any startup profile and inspect the active settings. If xOCD says restoration could not be verified, follow its restart prompt before further tuning. |
 | Overseer stops updating | Check for **PAUSED** or **REPLAY** first. For a monitoring error, try **More → Restart monitoring engine**. |
 
+### Getting support
+
 To stop automatic error files, open **Settings → General → Diagnostics** and turn off **Automatic error reports**. This keeps errors visible and leaves existing reports, recovery records and manual reports available. The **Change folder** button controls the destination. Choosing a folder checks that Windows can write to it.
 
-For a short support message, open **Ctrl+K → Support summary → Copy summary**. For detailed diagnostics, choose **Settings → General → Diagnostics → Debug Report** while the affected GPU is selected. Include the action that triggered the issue and the displayed message. Review the report for identifiers and local paths before sharing it.
+For a short support message, open **Ctrl+K → Support summary → Copy summary**. For detailed diagnostics, choose **Settings → General → Diagnostics → Debug Report** while the affected GPU is selected. Review the report for identifiers and local paths before sharing it.
+
+When you [report an issue](https://github.com/nothoov/xOCD/issues/new), include your xOCD version, GPU, driver, the action that triggered the issue and the exact message. If the issue involves Direct BIOS, include the active value and whether a restart was pending.
