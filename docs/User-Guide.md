@@ -16,7 +16,11 @@ xOCD lets you inspect GPU activity, tune the selected NVIDIA GPU and save profil
 3. Press **Ctrl+K** to open **Find and review**. Choose **GPU compatibility** for the selected GPU’s available and unavailable controls. Search for an individual control to see its current state or the reason it is unavailable.
 4. For an extra review before applying dashboard changes, switch the mode to **Guided**. This lasts for the current session.
 
-To update manually, exit the tray copy, download the new release asset and replace the old executable at the same location. The 2.1.3 executable is unsigned. You can compare its SHA-256 with the release notes by running `Get-FileHash -Algorithm SHA256 .\xOCD.exe` in PowerShell from the download folder. Stop if the hashes differ.
+To update from xOCD, open **More → Check for updates**. If a newer release is available, select **Download and restart**. Finish any edits first. xOCD closes, replaces the executable in its current folder and reopens. This restarts the app only.
+
+To update manually, exit the tray copy, download the new release asset and replace the old executable at the same location. The 2.1.3 executable is unsigned. You can compare its SHA-256 with the digest shown for the GitHub release asset by running `Get-FileHash -Algorithm SHA256 .\xOCD.exe` in PowerShell from the download folder. Stop if the hashes differ.
+
+If you already installed the first 2.1.3 build before the relaunch fix, use the manual method once. The updater only offers higher version numbers. If an older portable install closes without updating, replace the EXE beside your existing `portable.txt` and keep the `Data` folder in place.
 
 The location of controls varies by theme. **Ctrl+K** works across layouts. To change the layout, open **Settings → General → Choose theme**, select a preview and choose **Apply theme**. **Cancel** leaves the current theme in place.
 
