@@ -7,9 +7,9 @@ xOCD helps you see what limits your NVIDIA GPU in a game, tune clocks and coolin
 > [!IMPORTANT]
 > **Already running 2.1.3?** This update keeps the same version number. Exit xOCD from the Windows tray, [download the updated EXE](https://github.com/nothoov/xOCD/releases/download/2.1.3/xOCD.exe) and replace your existing copy once. [Check which build you have](docs/User-Guide.md#updating-xocd).
 
-![xOCD in Tach-Suite with clock, power, temperature and fan gauges above the tuning controls](assets/dashboard.png)
+![xOCD in Day Drifter with clock and power graphs above the tuning controls](assets/tuning.png)
 
-*The Tach-Suite dashboard is one of six built-in themes. Screenshots use simulated readings. Your GPU, firmware and driver determine which controls are available.*
+*Day Drifter is one of six built-in themes. Screenshots use simulated readings. Your GPU, firmware and driver determine which controls are available.*
 
 ## Install or update
 
