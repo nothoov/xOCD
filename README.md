@@ -12,7 +12,7 @@ xOCD currently runs on 64-bit Windows. There is no native Linux release.
 
 ## First run
 
-1. Run **xOCD.exe** from the latest release. Windows asks for administrator permission. On older versions, use **More → Check for updates → Download and restart**. If you already have an earlier 2.1.3 build, [replace the EXE manually](docs/User-Guide.md#updating-xocd).
+1. Run **xOCD.exe** from the latest release. Windows asks for administrator permission. On **2.1.0–2.1.2**, use **More → Check for updates → Download and restart**. On **1.4.25** or an earlier **2.1.3** build, [replace the EXE manually](docs/User-Guide.md#updating-xocd).
 2. Check the selected GPU and wait for **Live**. Press **Ctrl+K** and open **GPU compatibility** to see what your card and driver expose.
 3. For a first measurement, open **Telemetry → What’s limiting my GPU?** and return to your game. Open **View GPU capture** afterward to see which limits were active during the run.
 

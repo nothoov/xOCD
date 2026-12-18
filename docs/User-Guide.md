@@ -18,9 +18,11 @@ xOCD lets you inspect GPU activity, tune the selected NVIDIA GPU and save profil
 
 ### Updating xOCD
 
-From an older release, open **More → Check for updates** and choose **Download and restart**. Finish your edits first. xOCD replaces the executable in its current folder and opens the updated app. Only the app restarts.
+From **2.1.0 through 2.1.2**, open **More → Check for updates** and choose **Download and restart**. Finish your edits first. xOCD replaces the executable in its current folder and opens the updated app. Only the app restarts.
 
-If you downloaded 2.1.3 before these fixes, the version check will say you’re up to date. The public version stayed at 2.1.3. Replace the file once using the steps below. The same steps work if an older portable updater closes without replacing the file.
+**Upgrading from 1.4.25?** Its updater still checks the retired synVolt address. Follow the manual steps below, then [import your profiles](#importing-1425-profiles). Keep your existing profile files until you have reviewed the imported settings.
+
+If you downloaded 2.1.3 before these fixes, the version check will say you’re up to date. The public version stayed at 2.1.3. Replace the file once using the steps below. Use these steps for any older version that cannot find an update or closes before replacing the file.
 
 1. Right-click the tray icon and choose **Exit**. Make sure you know which copy your shortcut opens.
 2. Download [xOCD.exe from Releases](https://github.com/nothoov/xOCD/releases/latest/download/xOCD.exe). For a manual check, run `Get-FileHash -Algorithm SHA256 .\xOCD.exe` in PowerShell from its folder. Compare the result with the GitHub asset digest. Stop if the values differ. The EXE is unsigned.
