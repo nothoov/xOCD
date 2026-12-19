@@ -1,11 +1,11 @@
 # xOCD
 
-**[Download xOCD.exe for Windows x64](https://github.com/nothoov/xOCD/releases/latest/download/xOCD.exe)** · [Release notes](https://github.com/nothoov/xOCD/releases/tag/2.1.3) · [User guide](docs/User-Guide.md) · [Report an issue](https://github.com/nothoov/xOCD/issues/new)
+**[Download xOCD.exe for Windows x64](https://github.com/nothoov/xOCD/releases/latest/download/xOCD.exe)** · [Release notes](https://github.com/nothoov/xOCD/releases/tag/2.1.3.1) · [User guide](docs/User-Guide.md) · [Report an issue](https://github.com/nothoov/xOCD/issues/new)
 
 xOCD helps you see what limits your NVIDIA GPU in a game, tune clocks and cooling, and save profiles for different workloads. You can capture performance data before changing a single setting.
 
 > [!IMPORTANT]
-> **Already running 2.1.3?** This update keeps the same version number. Exit xOCD from the Windows tray, [download the updated EXE](https://github.com/nothoov/xOCD/releases/download/2.1.3/xOCD.exe) and replace your existing copy once. [Check which build you have](docs/User-Guide.md#updating-xocd).
+> **Already running 2.1.3?** Open **More → Check for updates → Download and restart**. The app still shows **2.1.3**. The updated Windows file version is **2.1.3.1**. [Check your build](docs/User-Guide.md#updating-xocd).
 
 ![xOCD in Day Drifter with clock and power graphs above the tuning controls](assets/tuning.png)
 
@@ -18,7 +18,7 @@ xOCD helps you see what limits your NVIDIA GPU in a game, tune clocks and coolin
 | First install | Save **xOCD.exe** from [Releases](https://github.com/nothoov/xOCD/releases/latest) in a permanent folder. The file listed in the repository root is older. Open it on 64-bit Windows with an NVIDIA driver installed. |
 | 2.1.0 through 2.1.2 | Open **More → Check for updates → Download and restart**. If the app closes without updating, [replace the EXE manually](docs/User-Guide.md#updating-xocd). |
 | 1.4.25 | Install the latest EXE and [import your existing profiles](docs/User-Guide.md#importing-1425-profiles). |
-| Earlier copy of 2.1.3 | [Replace the EXE](docs/User-Guide.md#updating-xocd). Keep your portable data and settings in place. |
+| Earlier copy of 2.1.3 | Use **Check for updates**. If both versions look the same, choose **Download and restart**. [Verify the file](docs/User-Guide.md#updating-xocd). |
 
 ## Start with a measurement
 
@@ -28,6 +28,8 @@ xOCD helps you see what limits your NVIDIA GPU in a game, tune clocks and coolin
 
 ## What changed in 2.1.3
 
+- **XOC Limits.** Linked REL and ALT/OP values move together. The voltage rows distinguish editable limits from calculated readings. [See how VMIN works](docs/User-Guide.md#what-changes-with-each-firmware-control).
+- **What’s New.** Release notes appear once for each updated build when enabled, including revisions that keep the same version label.
 - **Profiles and startup.** Right-click a dashboard slot to preview a profile, stage it for review or apply it immediately. xOCD remembers the main window’s size and position. Startup registration and update relaunch have been fixed.
 - **Telemetry.** [Shunt multiplier](docs/User-Guide.md#shunt-multiplier) corrects displayed readings per GPU. Leave it at **1.00** on an unmodified board. Supported GPUs also show voltage differences across graphics clusters.
 - **Power and clocks.** Eligible laptops can use a watt cap without a board-current sensor. Check **Enforced** for a lower platform limit. The V/F editor supports more curve layouts.

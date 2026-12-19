@@ -1,6 +1,6 @@
 # xOCD 2.1.3 user guide
 
-[Home](../README.md) · [Download xOCD.exe](https://github.com/nothoov/xOCD/releases/latest/download/xOCD.exe) · [2.1.3 release notes](https://github.com/nothoov/xOCD/releases/tag/2.1.3)
+[Home](../README.md) · [Download xOCD.exe](https://github.com/nothoov/xOCD/releases/latest/download/xOCD.exe) · [2.1.3 release notes](https://github.com/nothoov/xOCD/releases/tag/2.1.3.1)
 
 xOCD lets you inspect GPU activity, tune the selected NVIDIA GPU and save profiles. You can use **Telemetry** and **Overseer** without changing any GPU settings.
 
@@ -20,11 +20,13 @@ xOCD lets you inspect GPU activity, tune the selected NVIDIA GPU and save profil
 
 ### Updating xOCD
 
-From **2.1.0 through 2.1.2**, open **More → Check for updates** and choose **Download and restart**. Finish your edits first. xOCD replaces the executable in its current folder and opens the updated app. Only the app restarts.
+From **2.1.0 through earlier builds of 2.1.3**, open **More → Check for updates** and choose **Download and restart**. Finish your edits first. xOCD replaces the executable in its current folder and opens the updated app. Only the app restarts.
 
 **Upgrading from 1.4.25?** Its updater still checks the retired synVolt address. Follow the manual steps below, then [import your profiles](#importing-1425-profiles). Keep your existing profile files until you have reviewed the imported settings.
 
-**Already on 2.1.3?** The updater compares version numbers, so it can report that an earlier copy of 2.1.3 is up to date. Replace the file manually once. These steps also work if an older updater cannot find the release or closes before replacing the file.
+**Already on 2.1.3?** Choose **Download and restart** even if both labels say 2.1.3. To verify this revision, right-click **xOCD.exe** and open **Properties → Details**. Look for file version **2.1.3.1**. The in-app label stays **xOCD 2.1.3**.
+
+If the updater cannot find the release or closes before replacing the file, update manually.
 
 1. Right-click the tray icon and choose **Exit**. Make sure you know which copy your shortcut opens.
 2. Download [xOCD.exe from Releases](https://github.com/nothoov/xOCD/releases/latest/download/xOCD.exe) into a separate folder. The EXE is unsigned. Check the download using the command below before replacing your copy.
@@ -36,7 +38,7 @@ From **2.1.0 through 2.1.2**, open **More → Check for updates** and choose **D
 (Get-FileHash -Algorithm SHA256 .\xOCD.exe).Hash
 ```
 
-Compare the result with the SHA-256 at the bottom of the [2.1.3 release notes](https://github.com/nothoov/xOCD/releases/tag/2.1.3). Letter case does not matter. An installed copy with a matching hash is current. If a fresh download differs, stop and check the download link.
+Compare the result with the SHA-256 at the bottom of the [2.1.3 release notes](https://github.com/nothoov/xOCD/releases/tag/2.1.3.1). Letter case does not matter. An installed copy with a matching hash is current. If a fresh download differs, stop and check the download link.
 
 ### Changing themes
 
@@ -175,6 +177,9 @@ Look under **Clock offsets** for **Host**. On eligible Ampere and Ada GPUs the f
 
 ### What changes with each firmware control?
 
+- **VMIN** is the minimum for one voltage rail. When Direct BIOS identifies a supported fixed value, enter the new target in mV. When the BIOS calculates VMIN, the row shows the evaluated limit as **Read only**. NVVDD and MSVDD can differ on the same card. Live offsets in Tuning can change the effective minimum without changing the BIOS value.
+- **REL and ALT/OP** move together on linked rails. Editing either target preserves the gap defined by the BIOS. Check both targets before saving. An arrow beside MSVDD REL previews the adjusted value with the black-screen fix.
+- **Save XOC Limits** applies the edited settings and their required linked values. After the requested restart, select **Refresh limits** to check the active values.
 - **TGP floor**, **TGP boot default** and **TGP ceiling** define the minimum, startup target and maximum board power target. On supported laptops, **Notebook base TGP** is a separate firmware value.
 - **NVVDD power threshold** applies to the core rail. xOCD reads the default and ceiling from the active firmware profile. Each missing value comes from the base policy. This firmware profile is separate from your saved xOCD tuning profiles. **Row 16** identifies a specific supported board layout.
 - For a verified paired power policy, a request above its stored maximum also raises that ceiling after confirmation. Raising the threshold can damage the regulator even below the board power limit. Leave it at stock unless you understand the hardware risk.
@@ -307,7 +312,7 @@ For an intermittent issue, choose **More → Start recording**, reproduce it, th
 
 - **On-screen display.** Under **Settings → General**, turn on **Enable OSD** and open **OSD Editor** to choose readings and position them. Choose **Save changes**. The overlay follows the focused game. The default shortcuts are **Ctrl+Shift+F10** for the OSD and **Ctrl+Shift+F9** for the in-game dashboard.
 - **Phone Control.** Connect your phone and PC to the same trusted local network. Open **Settings → General → Phone Control**, choose **Enable phone control**, scan the QR code and enter the pairing code. Approve the request on the PC. Keep xOCD running. For a lost or replaced phone, right-click it under **Paired phones** and choose **Forget this phone**.
-- **Preferences.** General settings save automatically. Check the save status. Under **Window & controls**, use **When closing xOCD** to choose tray or exit behavior and **Profile details view** to choose **Details** or **Profile Manager**. **Startup** contains **Disable check for updates at startup** and **Show What’s New after updates**.
+- **Preferences.** General settings save automatically. Check the save status. Under **Window & controls**, use **When closing xOCD** to choose tray or exit behavior and **Profile details view** to choose **Details** or **Profile Manager**. **Startup** contains **Disable check for updates at startup** and **Show What’s New after updates**. Leave **Show What’s New after updates** enabled to see the notes once per build. If xOCD starts in the tray, open the main window to see them.
 
 ## Troubleshooting
 
@@ -321,7 +326,7 @@ Before removing the app, disable any startup profile, return software-controlled
 | Board power differs from the OSD or a report | Check the selected GPU’s [shunt multiplier](#shunt-multiplier). Set it to **1.00** to compare unscaled readings. |
 | A profile is missing or a slot looks empty | Check the selected GPU and VBIOS, then the saved names under **Settings → Profiles**. An assigned slot stages changes when clicked. |
 | A command reports an unavailable control | Run `--list-gpus`, then `--controls` for that adapter. Check field units and use `--dry-run` before retrying. |
-| The updater says an earlier copy of 2.1.3 is current | Follow the [manual update steps](#updating-xocd) and verify the file digest. |
+| I see 2.1.3 on both sides of the update prompt | Choose **Download and restart**. Check the [Windows file version or SHA-256](#updating-xocd) to confirm the update. |
 | Readings show dashes | Check **Pause live telemetry**, **Pause in background**, the search field, **Favorites** and **Hidden**. Resume polling and wait for a fresh sample. |
 | The GPU goes offline | Wait for reconnection. Press **F5** to refresh controls. Verify the selected GPU and review retained edits before applying anything. |
 | The driver resets or the screen goes black after a change | Stop the test. After recovery, bypass any startup profile and inspect the active settings. If xOCD says restoration could not be verified, follow its restart prompt before further tuning. |
