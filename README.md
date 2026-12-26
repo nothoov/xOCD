@@ -2,13 +2,16 @@
 
 xOCD is a Windows app for monitoring and tuning NVIDIA GPUs. Find out why a game slows down, adjust clocks and cooling, and save a profile for each workload.
 
-**[Download xOCD.exe](https://github.com/nothoov/xOCD/releases/latest/download/xOCD.exe)** · [Latest release](https://github.com/nothoov/xOCD/releases/latest) · [User guide](docs/User-Guide.md) · [Report an issue](https://github.com/nothoov/xOCD/issues/new)
+**[Download xOCD 2.1.4](https://github.com/nothoov/xOCD/releases/latest/download/xOCD.exe)** · [Latest release](https://github.com/nothoov/xOCD/releases/latest) · [User guide](docs/User-Guide.md) · [Report an issue](https://github.com/nothoov/xOCD/issues/new)
 
-**2.1.5** · Windows x64 · Standalone EXE · Administrator access required
+> [!WARNING]
+> **2.1.5 was withdrawn after an antivirus alert.** If you downloaded that version, do not run it. Leave any quarantined copy in quarantine. The updater won’t roll back an installed copy. [Check your file version](docs/User-Guide.md#verify-your-copy) without opening the app.
+
+**2.1.4** · Windows x64 · Standalone EXE · Administrator access required
 
 [![Day Drifter dashboard with graphs and tuning controls grouped by GPU component](assets/tuning.png)](assets/tuning.png)
 
-*Day Drifter is one of six built-in themes. Screenshots use simulated readings. Your GPU, driver and firmware determine which controls and sensors appear.*
+*Day Drifter is one of six built-in themes. Screenshots use simulated readings. Some previews show earlier versions. Your GPU, driver and firmware determine which controls and sensors appear.*
 
 ## Get started
 
@@ -16,35 +19,27 @@ xOCD is a Windows app for monitoring and tuning NVIDIA GPUs. Find out why a game
 2. Open **Telemetry → What’s limiting my GPU?** and capture a repeatable scene in your game. You can do this before changing any settings.
 3. To tune, enable one control and edit its value. Press **Ctrl+K → Pending changes** to inspect the request. Select **Apply changes** when ready, then compare the same scene.
 
-**Already using xOCD?** Open **More → Check for updates → Download and restart**. To update manually, exit xOCD from the tray before replacing the EXE. See [updating and verifying your copy](docs/User-Guide.md#updating-xocd) or [importing 1.4.25 profiles](docs/User-Guide.md#importing-1425-profiles).
+**Updating from before 2.1.4?** Open **More → Check for updates → Download and restart**. To update manually, exit xOCD from the tray before replacing the EXE. See [updating and verifying your copy](docs/User-Guide.md#updating-xocd) or [importing 1.4.25 profiles](docs/User-Guide.md#importing-1425-profiles).
 
 > [!WARNING]
 > GPU tuning can cause instability, lost work or hardware damage. Keep automatic startup profiles off while testing. **Reset all** immediately restores supported live controls and curves. For persistent Direct BIOS changes, follow the [XOC Limits recovery steps](docs/User-Guide.md#cancel-or-restore).
 
-## What’s new in 2.1.5
+## What’s in 2.1.4
 
-### Review changes in your theme
+- **Choose controls** opens automatically for new users. Press **Ctrl+K → Choose visible controls** to change your selection later.
+- **Individual controls** can be applied or reset from their right-click menu while unrelated edits stay pending.
+- **Firmware clock history** shows up to a minute of samples on supported GPUs. Search for it in **Telemetry** and hover over the graph.
+- **Profile backups** are under **Settings → Profiles → Recovery**. Restoring a backup leaves the current GPU tune in place.
+- **Restore original limits** shows which groups will change. Review the list before you confirm.
+- **Startup** respects disabled tasks and triggers. A one-session warning acknowledgement does not enable automatic tuning at sign-in.
 
-Compare applied values, pending edits and the last readings from the GPU. **Cancel** keeps your edits so you can adjust them.
-
-[![Review changes in Day Drifter showing the core clock offset and power limit](assets/review-changes.png)](assets/review-changes.png)
-
-The review is **off by default**. Set **Settings → General → Window & controls → Review changes before applying** or use the switch in **Ctrl+K**. xOCD remembers your choice. [How review works](docs/User-Guide.md#review-changes-before-applying)
-
-### Fixes and compatibility
-
-- **RTX 3070 curves.** A negative core offset could put untouched low-frequency points below the editor’s range. You can now flatten the upper curve without those points blocking a valid edit.
-- **Power limits.** **XOC Limits → Status details** explains when a driver or platform limit is lower than the requested target.
-- **Recovery.** xOCD rechecks current limits for each selected voltage rail before restoring settings after a driver interruption.
-- **Startup.** Improved how xOCD handles older startup preferences during an update.
-
-[Full 2.1.5 release notes](https://github.com/nothoov/xOCD/releases/tag/2.1.5)
+[Full 2.1.4 release notes](https://github.com/nothoov/xOCD/releases/tag/2.1.4)
 
 ## Explore xOCD
 
 | [Telemetry](docs/User-Guide.md#find-a-limit) | [Settings](docs/User-Guide.md#changing-themes) |
 | --- | --- |
-| [![Sensor search, clocks and temperatures](assets/telemetry.png)](assets/telemetry.png) | [![General settings with the optional review switch](assets/settings.png)](assets/settings.png) |
+| [![Sensor search, clocks and temperatures](assets/telemetry.png)](assets/telemetry.png) | [![General settings and startup options](assets/settings.png)](assets/settings.png) |
 
 | What you want to do | Where to start |
 | --- | --- |

@@ -1,6 +1,9 @@
-# xOCD 2.1.5 user guide
+# xOCD 2.1.4 user guide
 
-[Home](../README.md) · [Download xOCD.exe](https://github.com/nothoov/xOCD/releases/latest/download/xOCD.exe) · [2.1.5 release notes](https://github.com/nothoov/xOCD/releases/tag/2.1.5)
+[Home](../README.md) · [Download xOCD 2.1.4](https://github.com/nothoov/xOCD/releases/latest/download/xOCD.exe) · [2.1.4 release notes](https://github.com/nothoov/xOCD/releases/tag/2.1.4)
+
+> [!WARNING]
+> **2.1.5 was withdrawn after an antivirus alert.** If you downloaded that version, do not run it. Leave any quarantined copy in quarantine. The updater won’t roll back an installed copy. [Check your file version](#verify-your-copy) without opening the app.
 
 xOCD lets you inspect GPU activity, tune the selected NVIDIA GPU and save profiles. You can use **Telemetry** and **Overseer** without changing any GPU settings.
 
@@ -9,7 +12,7 @@ xOCD lets you inspect GPU activity, tune the selected NVIDIA GPU and save profil
 > [!WARNING]
 > Incorrect settings can cause instability, lost work or hardware damage. Save your work and record your starting values. Keep automatic profile application off while testing.
 
-*Screenshots show offline previews with simulated GPU readings. Live values and available controls vary by system.*
+*Screenshots use simulated GPU readings. Some previews show earlier versions. Live values and available controls vary by system.*
 
 ## First launch
 
@@ -17,11 +20,11 @@ xOCD lets you inspect GPU activity, tune the selected NVIDIA GPU and save profil
 2. Open **xOCD.exe**. Windows asks for administrator permission. Read the tuning warning. Confirm the GPU name and driver in the header and wait for live readings. On a multi-GPU system, use the GPU selector before loading a profile or editing controls.
 3. If **Choose controls** appears, pick the controls you want to see. You can change the selection later with **Ctrl+K → Choose visible controls**. This changes which rows appear on the dashboard and leaves the GPU settings alone.
 4. Press **Ctrl+K** to open **Find and review**. Choose **GPU compatibility** for a list of available and unavailable controls. Search for an individual control to see its current state or the reason it is unavailable.
-5. If you want to check each dashboard request before it goes to the GPU, turn on [Review changes before applying](#review-changes-before-applying). It starts off.
+5. Before applying a change, check the values in **Ctrl+K → Pending changes**.
 
 ### Updating xOCD
 
-If you’re running an earlier **2.1** build, finish your edits and open **More → Check for updates**. When xOCD offers the new version, choose **Download and restart**. The updater replaces the executable in its current folder and restarts xOCD. In a read-only session, you can check for updates. Reopen xOCD normally to install one.
+If you’re running **2.1.0 through 2.1.3**, finish your edits and open **More → Check for updates**. When xOCD offers the new version, choose **Download and restart**. The updater replaces the executable in its current folder and restarts xOCD. In a read-only session, you can check for updates. Reopen xOCD normally to install one.
 
 For **1.4.25**, use the manual steps below, then [import your profiles](#importing-1425-profiles). Keep your original files until you’ve reviewed the imported settings.
 
@@ -35,7 +38,7 @@ Use these steps if the updater cannot find the release or closes before replacin
 
 #### Verify your copy
 
-For xOCD **2.1.5**, right-click **xOCD.exe** and open **Properties → Details**. The Windows file version should be **2.1.5.0**.
+Without running the app, right-click **xOCD.exe** and open **Properties → Details**. The 2.1.4 release shows **2.1.4.0**. If you see **2.1.5.0**, leave that copy closed. If Windows has already quarantined it, leave it there. You do not need to recover the file to check it.
 
 To check the file itself, open PowerShell in the folder containing the download or installed copy and run the following command.
 
@@ -92,17 +95,9 @@ Open **Tuning** or **Dashboard**, depending on your theme. Enable one control, e
 
 ### Review changes before applying
 
-![Review changes in Day Drifter showing applied, pending and last reported values](../assets/review-changes.png)
+Open **Ctrl+K → Pending changes** and check the selected GPU and the values you intend to apply. To change a single control, right-click its row and choose **Apply this control** or **Reset this control to default**. Unrelated edits stay pending.
 
-The optional review is **off by default**. Turn it on under **Settings → General → Window & controls → Review changes before applying**. You can also press **Ctrl+K** and click **Review • Off** or **Review • On** to switch it. Both controls change the same preference. xOCD remembers your choice when you reopen the app.
-
-With review on, **Apply changes** opens a summary for the selected GPU. Compare **Applied** with **Pending**. **Last readback** shows the last value reported by the driver when available. A dash means there’s no reading for that row.
-
-- Choose **Apply changes** in the review window to continue. **Cancel** has focus when the window opens. Press **Esc**, click **Cancel** or close the window to keep editing without applying.
-- For one row, right-click it and choose **Apply this control** or **Reset this control to default**. The review includes any linked changes required for that action. Unrelated edits stay pending.
-- With review off, dashboard requests skip this summary. Required warnings still appear.
-
-**Reset all takes effect immediately**, even with review on. Some themes label it **Reset**. It requests driver defaults for live controls and supported curves on the selected GPU. It leaves BIOS overrides in place. To reverse a firmware change, use [XOC Limits](#cancel-or-restore).
+**Reset all takes effect immediately.** Some themes label it **Reset**. It requests driver defaults for live controls and supported curves on the selected GPU. It leaves BIOS overrides in place. To reverse a firmware change, use [XOC Limits](#cancel-or-restore).
 
 ### Tuning controls
 
@@ -145,7 +140,7 @@ For example, a laptop could show a **145 W** TGP ceiling, a **130 W** applied ca
 
 When matching readings are available, the command-line reports from `--status` and `--native-tuning-read-only` include `NativeWattCapComparison`. It shows the requested and enforced limits in watts and whether the driver enforces a lower value.
 
-Raising an independent cap leaves the ordinary target unchanged. Laptop power policy can keep the effective ceiling lower. In **XOC Limits → Status details**, compare the requested target with the driver and enforced limits when available. A missing **Enforced** label alone cannot confirm that the GPU can reach the requested wattage. Use a capture under load to check.
+Raising an independent cap leaves the ordinary target unchanged. Laptop power policy can keep the effective ceiling lower. A missing **Enforced** label alone cannot confirm that the GPU can reach the requested wattage. Use a capture under load to check.
 
 If the percentage slider shows **Budget active**, use **Use power limit** when available to release the watt budget. Wait for confirmation, then adjust the percentage and select **Apply changes**. If the driver provides neither control, use **GPU compatibility** to check why.
 
@@ -165,11 +160,11 @@ The correction scales supported board power, input current, displayed power limi
 
 **Voltage curve** appears as **V/F Curve** in some themes. Select the rail and clock domain first. Each graph keeps its own draft. Use the mouse wheel to zoom, right-drag to pan and **F** to fit the graph. With a point selected, **Set point** stages a frequency and **Set offset** stages an offset for the selection.
 
-To compare ways to flatten a curve, select an editable point before the last one and open **Warming preview**. **Match tail** brings later points to the selected frequency. **Drop tail** applies a common downward offset within the supported bounds. The preview simulates warming and leaves your draft unchanged. In 2.1.5, untouched low-frequency points on an RTX 3070 no longer block an otherwise valid flattening edit with a negative core offset.
+To compare ways to flatten a curve, select an editable point before the last one and open **Warming preview**. **Match tail** brings later points to the selected frequency. **Drop tail** applies a common downward offset within the supported bounds. The preview simulates warming and leaves your draft unchanged.
 
 The editor’s **Apply** submits the selected curve. Pressing **Enter** in a point-frequency or offset field can also apply it. **Discard** leaves the applied curve in place. **Reset V/F curve** immediately removes the selected curve’s per-point offsets.
 
-**Lock voltage point** and **Maximum clock** act immediately. With no point selected, look for a **Cap** button showing a proposed frequency. Check the displayed value before clicking. A cap limits the upper frequency and still allows boost below that limit.
+**Lock voltage point** and **Maximum clock** act immediately. A cap limits the upper frequency and still allows boost below that limit.
 
 ### Fan curves
 
@@ -197,7 +192,7 @@ Inspect the rows before editing. Some cards offer only power controls. When xOCD
 
 - **Before saving**, use **Reset** in XOC Limits to drop edits.
 - **After saving but before restarting**, choose **Discard pending** if available. xOCD must be able to verify the saved history and confirm that the previous limits are still active. If the state changed, refresh and read **Status details** before doing anything else.
-- **Once the limits are active**, choose **Restore original limits**. Review every group listed before confirming. xOCD rechecks the selected GPU’s current limits during recovery. Complete the requested restart and use **Refresh limits** to verify the restored values.
+- **Once the limits are active**, choose **Restore original limits**. Review every group listed before confirming. If the list changes, review the new list before trying again. Complete the requested restart and use **Refresh limits** to verify the restored values.
 
 The original limits are the recorded baseline. If **Use current BIOS** is available for an existing Direct BIOS override, it records that active configuration as your starting point. A baseline adopted this way may already include changes. Read **Status details** before deciding whether to keep it.
 
@@ -370,7 +365,6 @@ Before removing the app, disable any startup profile, return software-controlled
 | A profile is missing or a slot looks empty | Check the selected GPU and VBIOS, then the saved names under **Settings → Profiles**. An assigned slot stages changes when clicked. |
 | A command reports an unavailable control | Run `--list-gpus`, then `--controls` for that adapter. Check field units and use `--dry-run` before retrying. |
 | The update didn’t appear after restarting | Check which copy your shortcut opens. [Verify its file version and SHA-256](#verify-your-copy), then [update manually](#manual-update) if needed. |
-| Apply skips the review window | Check [Review changes before applying](#review-changes-before-applying) in **Window & controls**. It starts off and applies to dashboard requests. **Reset all** is immediate. |
 | Readings show dashes | Check **Pause live telemetry**, **Pause in background**, the search field, **Favorites** and **Hidden**. Resume polling and wait for a fresh sample. |
 | The GPU goes offline | Wait for reconnection. Press **F5** to refresh controls. Verify the selected GPU and review retained edits before applying anything. |
 | The driver resets or the screen goes black after a change | Stop the test. After recovery, bypass any startup profile and inspect the active settings. If xOCD says restoration could not be verified, follow its restart prompt before further tuning. |
