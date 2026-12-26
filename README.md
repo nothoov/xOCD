@@ -1,50 +1,61 @@
-# xOCD
+<h1><img src="assets/xocd.png" alt="" width="42" align="absmiddle"> xOCD</h1>
 
-**[Download xOCD.exe for Windows x64](https://github.com/nothoov/xOCD/releases/latest/download/xOCD.exe)** · [Release notes](https://github.com/nothoov/xOCD/releases/tag/2.1.3.1) · [User guide](docs/User-Guide.md) · [Report an issue](https://github.com/nothoov/xOCD/issues/new)
+xOCD is a Windows app for monitoring and tuning NVIDIA GPUs. Find out why a game slows down, adjust clocks and cooling, and save a profile for each workload.
 
-xOCD helps you see what limits your NVIDIA GPU in a game, tune clocks and cooling, and save profiles for different workloads. You can capture performance data before changing a single setting.
+**[Download xOCD.exe](https://github.com/nothoov/xOCD/releases/latest/download/xOCD.exe)** · [Latest release](https://github.com/nothoov/xOCD/releases/latest) · [User guide](docs/User-Guide.md) · [Report an issue](https://github.com/nothoov/xOCD/issues/new)
 
-> [!IMPORTANT]
-> **Already running 2.1.3?** Open **More → Check for updates → Download and restart**. The app still shows **2.1.3**. The updated Windows file version is **2.1.3.1**. [Check your build](docs/User-Guide.md#updating-xocd).
+**2.1.5** · Windows x64 · Standalone EXE · Administrator access required
 
-![xOCD in Day Drifter with clock and power graphs above the tuning controls](assets/tuning.png)
+[![Day Drifter dashboard with graphs and tuning controls grouped by GPU component](assets/tuning.png)](assets/tuning.png)
 
-*Day Drifter is one of six built-in themes. Screenshots use simulated readings. Your GPU, firmware and driver determine which controls are available.*
+*Day Drifter is one of six built-in themes. Screenshots use simulated readings. Your GPU, driver and firmware determine which controls and sensors appear.*
 
-## Install or update
+## Get started
 
-| Starting point | What to do |
-| --- | --- |
-| First install | Save **xOCD.exe** from [Releases](https://github.com/nothoov/xOCD/releases/latest) in a permanent folder. The file listed in the repository root is older. Open it on 64-bit Windows with an NVIDIA driver installed. |
-| 2.1.0 through 2.1.2 | Open **More → Check for updates → Download and restart**. If the app closes without updating, [replace the EXE manually](docs/User-Guide.md#updating-xocd). |
-| 1.4.25 | Install the latest EXE and [import your existing profiles](docs/User-Guide.md#importing-1425-profiles). |
-| Earlier copy of 2.1.3 | Use **Check for updates**. If both versions look the same, choose **Download and restart**. [Verify the file](docs/User-Guide.md#updating-xocd). |
+1. Save **xOCD.exe** in a folder you plan to keep. Start the app and check that the GPU selector shows the right card.
+2. Open **Telemetry → What’s limiting my GPU?** and capture a repeatable scene in your game. You can do this before changing any settings.
+3. To tune, enable one control and edit its value. Press **Ctrl+K → Pending changes** to inspect the request. Select **Apply changes** when ready, then compare the same scene.
 
-## Start with a measurement
+**Already using xOCD?** Open **More → Check for updates → Download and restart**. To update manually, exit xOCD from the tray before replacing the EXE. See [updating and verifying your copy](docs/User-Guide.md#updating-xocd) or [importing 1.4.25 profiles](docs/User-Guide.md#importing-1425-profiles).
 
-1. Select the GPU you want to monitor and wait for **Live**. Press **Ctrl+K** and open **GPU compatibility** to check which features it supports.
-2. Start a repeatable scene in your game. Open **Telemetry → What’s limiting my GPU?** and switch back during the countdown.
-3. Open **View GPU capture**. Check GPU load and compare the time spent at each limit with clock speed, temperature and board power. [Learn how to read the results](docs/User-Guide.md#find-a-limit).
+> [!WARNING]
+> GPU tuning can cause instability, lost work or hardware damage. Keep automatic startup profiles off while testing. **Reset all** immediately restores supported live controls and curves. For persistent Direct BIOS changes, follow the [XOC Limits recovery steps](docs/User-Guide.md#cancel-or-restore).
 
-## What changed in 2.1.3
+## What’s new in 2.1.5
 
-- **XOC Limits.** Linked REL and ALT/OP values move together. The voltage rows distinguish editable limits from calculated readings. [See how VMIN works](docs/User-Guide.md#what-changes-with-each-firmware-control).
-- **What’s New.** Release notes appear once for each updated build when enabled, including revisions that keep the same version label.
-- **Profiles and startup.** Right-click a dashboard slot to preview a profile, stage it for review or apply it immediately. xOCD remembers the main window’s size and position. Startup registration and update relaunch have been fixed.
-- **Telemetry.** [Shunt multiplier](docs/User-Guide.md#shunt-multiplier) corrects displayed readings per GPU. Leave it at **1.00** on an unmodified board. Supported GPUs also show voltage differences across graphics clusters.
-- **Power and clocks.** Eligible laptops can use a watt cap without a board-current sensor. Check **Enforced** for a lower platform limit. The V/F editor supports more curve layouts.
-- **Direct BIOS.** [XOC Limits](docs/User-Guide.md#xoc-limits) recognizes additional Host clock ranges, active core power profiles and paired board-current limits. Supported RTX 50 rails use their original PWM calibration and regulator step size.
-- **Command line.** [List GPUs, inspect controls and preview a change](docs/User-Guide.md#command-line) before applying a request.
+### Review changes in your theme
+
+Compare applied values, pending edits and the last readings from the GPU. **Cancel** keeps your edits so you can adjust them.
+
+[![Review changes in Day Drifter showing the core clock offset and power limit](assets/review-changes.png)](assets/review-changes.png)
+
+The review is **off by default**. Set **Settings → General → Window & controls → Review changes before applying** or use the switch in **Ctrl+K**. xOCD remembers your choice. [How review works](docs/User-Guide.md#review-changes-before-applying)
+
+### Fixes and compatibility
+
+- **RTX 3070 curves.** A negative core offset could put untouched low-frequency points below the editor’s range. You can now flatten the upper curve without those points blocking a valid edit.
+- **Power limits.** **XOC Limits → Status details** explains when a driver or platform limit is lower than the requested target.
+- **Recovery.** xOCD rechecks current limits for each selected voltage rail before restoring settings after a driver interruption.
+- **Startup.** Improved how xOCD handles older startup preferences during an update.
+
+[Full 2.1.5 release notes](https://github.com/nothoov/xOCD/releases/tag/2.1.5)
 
 ## Explore xOCD
 
-| [Telemetry and GPU captures](docs/User-Guide.md#find-a-limit) | [Settings and themes](docs/User-Guide.md#changing-themes) |
+| [Telemetry](docs/User-Guide.md#find-a-limit) | [Settings](docs/User-Guide.md#changing-themes) |
 | --- | --- |
-| [![Sensor groups and GPU capture in Telemetry](assets/telemetry.png)](assets/telemetry.png) | [![General settings with telemetry, startup and diagnostics](assets/settings.png)](assets/settings.png) |
+| [![Sensor search, clocks and temperatures](assets/telemetry.png)](assets/telemetry.png) | [![General settings with the optional review switch](assets/settings.png)](assets/settings.png) |
 
-[Tuning](docs/User-Guide.md#tuning) · [Power limits](docs/User-Guide.md#power) · [V/F and fan curves](docs/User-Guide.md#curves) · [Profiles](docs/User-Guide.md#profiles) · [Per-pin readings](docs/User-Guide.md#per-pin-monitoring) · [Overseer](docs/User-Guide.md#overseer) · [Game overlay and phone control](docs/User-Guide.md#display-and-phone-controls)
+| What you want to do | Where to start |
+| --- | --- |
+| See why the GPU is slowing down | [Capture a workload](docs/User-Guide.md#find-a-limit) and compare clock history, load, temperature and power. |
+| Edit a voltage or fan curve | [Curves](docs/User-Guide.md#curves) covers editing a point, flattening a curve and choosing a fan policy. |
+| Understand watt and current limits | [Power](docs/User-Guide.md#power) explains requested, enforced and measured watts. [Per-pin monitoring](docs/User-Guide.md#per-pin-monitoring) covers supported connectors. |
+| Keep separate settings for different games | [Profiles](docs/User-Guide.md#profiles) covers saved settings, hotkeys, backups and automatic switching. |
+| See readings while you play | Set up the [game overlay or Phone Control](docs/User-Guide.md#display-and-phone-controls), or use [Overseer](docs/User-Guide.md#overseer). |
+| Change supported firmware limits | Read the [Direct BIOS guide](docs/User-Guide.md#xoc-limits) before saving. Treat maximum references as informational limits only. |
+| Inspect controls from a terminal | Use the [command-line guide](docs/User-Guide.md#command-line) to list GPUs and preview changes. |
 
-> [!WARNING]
-> Tuning can cause crashes, lost work or permanent hardware damage. **Max reference** is a display value, never a recommended setting. Keep startup profiles off while testing. Direct BIOS changes can persist after closing xOCD. Read [how to cancel or restore changes](docs/User-Guide.md#cancel-or-restore) before saving.
+## Support
 
-For missing controls, update failures or unexpected readings, start with [troubleshooting](docs/User-Guide.md#troubleshooting). If you [open an issue](https://github.com/nothoov/xOCD/issues/new), include your GPU model, desktop or laptop, driver version, steps and result. [Review diagnostic files](docs/User-Guide.md#getting-support) for personal information before sharing.
+Start with [troubleshooting](docs/User-Guide.md#troubleshooting). If you [open an issue](https://github.com/nothoov/xOCD/issues/new), include your xOCD version, GPU model, driver version, desktop or laptop, and the steps that triggered the problem. [Check reports for personal details](docs/User-Guide.md#getting-support) before attaching them.
