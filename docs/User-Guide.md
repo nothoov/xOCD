@@ -1,9 +1,6 @@
-# xOCD 2.1.4 user guide
+# xOCD 2.1.5 user guide
 
-[Home](../README.md) · [Download xOCD 2.1.4](https://github.com/nothoov/xOCD/releases/latest/download/xOCD.exe) · [2.1.4 release notes](https://github.com/nothoov/xOCD/releases/tag/2.1.4)
-
-> [!WARNING]
-> **2.1.5 was withdrawn after an antivirus alert.** If you downloaded that version, do not run it. Leave any quarantined copy in quarantine. The updater won’t roll back an installed copy. [Check your file version](#verify-your-copy) without opening the app.
+[Home](../README.md) · [Download xOCD 2.1.5](https://github.com/nothoov/xOCD/releases/download/2.1.5/xOCD.exe) · [2.1.5 release notes](https://github.com/nothoov/xOCD/releases/tag/2.1.5)
 
 xOCD lets you inspect GPU activity, tune the selected NVIDIA GPU and save profiles. You can use **Telemetry** and **Overseer** without changing any GPU settings.
 
@@ -12,19 +9,19 @@ xOCD lets you inspect GPU activity, tune the selected NVIDIA GPU and save profil
 > [!WARNING]
 > Incorrect settings can cause instability, lost work or hardware damage. Save your work and record your starting values. Keep automatic profile application off while testing.
 
-*Screenshots use simulated GPU readings. Some previews show earlier versions. Live values and available controls vary by system.*
+*Screenshots use simulated GPU readings. Live values and available controls vary by system.*
 
 ## First launch
 
 1. On 64-bit Windows, save **xOCD.exe** in a folder where you plan to keep it. If an older copy is running, right-click its notification area icon and choose **Exit**. Closing the window can leave xOCD running in the tray.
-2. Open **xOCD.exe**. Windows asks for administrator permission. Read the tuning warning. Confirm the GPU name and driver in the header and wait for live readings. On a multi-GPU system, use the GPU selector before loading a profile or editing controls.
+2. Open **xOCD.exe**. Tuning requires administrator access. If xOCD opens in read-only mode, you can still inspect readings. Review the tuning warning, confirm the GPU name and driver in the header, and wait for live readings. On a multi-GPU system, select the right GPU before loading a profile.
 3. If **Choose controls** appears, pick the controls you want to see. You can change the selection later with **Ctrl+K → Choose visible controls**. This changes which rows appear on the dashboard and leaves the GPU settings alone.
 4. Press **Ctrl+K** to open **Find and review**. Choose **GPU compatibility** for a list of available and unavailable controls. Search for an individual control to see its current state or the reason it is unavailable.
 5. Before applying a change, check the values in **Ctrl+K → Pending changes**.
 
 ### Updating xOCD
 
-If you’re running **2.1.0 through 2.1.3**, finish your edits and open **More → Check for updates**. When xOCD offers the new version, choose **Download and restart**. The updater replaces the executable in its current folder and restarts xOCD. In a read-only session, you can check for updates. Reopen xOCD normally to install one.
+If you’re running **2.1.0 through 2.1.4**, finish your edits and open **More → Check for updates**. When xOCD offers the new version, choose **Download and restart**. The updater replaces the executable in its current folder and restarts xOCD. In a read-only session, you can check for updates. Reopen xOCD normally to install one.
 
 For **1.4.25**, use the manual steps below, then [import your profiles](#importing-1425-profiles). Keep your original files until you’ve reviewed the imported settings.
 
@@ -33,12 +30,10 @@ For **1.4.25**, use the manual steps below, then [import your profiles](#importi
 Use these steps if the updater cannot find the release or closes before replacing the file.
 
 1. Right-click the tray icon and choose **Exit**. Make sure you know which copy your shortcut opens.
-2. Download [xOCD.exe from Releases](https://github.com/nothoov/xOCD/releases/latest/download/xOCD.exe) into a separate folder. The EXE is unsigned. [Check the download](#verify-your-copy) before replacing your copy.
-3. Replace the old **xOCD.exe** in its original folder. Keep any existing `portable.txt` and `Data` folder. Open the replacement and check the version under **More**.
+2. Download [xOCD.exe from Releases](https://github.com/nothoov/xOCD/releases/download/2.1.5/xOCD.exe) into a separate folder. The EXE is unsigned. [Check the download](#verify-your-copy) before replacing your copy.
+3. Replace the old **xOCD.exe** in its original folder. Keep any existing `portable.txt` and `Data` folder. Open xOCD and check the version under **More**.
 
 #### Verify your copy
-
-Without running the app, right-click **xOCD.exe** and open **Properties → Details**. The 2.1.4 release shows **2.1.4.0**. If you see **2.1.5.0**, leave that copy closed. If Windows has already quarantined it, leave it there. You do not need to recover the file to check it.
 
 To check the file itself, open PowerShell in the folder containing the download or installed copy and run the following command.
 
@@ -46,11 +41,23 @@ To check the file itself, open PowerShell in the folder containing the download 
 (Get-FileHash -Algorithm SHA256 .\xOCD.exe).Hash
 ```
 
-Compare the entire result with the SHA-256 published for **xOCD.exe** on the [current release page](https://github.com/nothoov/xOCD/releases/latest). For an older copy, use the release page for that exact version. Uppercase and lowercase letters are equivalent. If the values differ, keep your existing copy and check the download source and release version before running the new file.
+For **xOCD 2.1.5**, the Windows x64 EXE is **32,713,216 bytes**. Its SHA-256 is
+
+```text
+f918e67c5139cd0f84df3ee145149e47e3ee6dd7a8dd6aee2b649deda77f8be0
+```
+
+Compare all 64 characters. Uppercase and lowercase letters are equivalent. If the value differs, keep that copy closed and download [xOCD.exe from the official 2.1.5 release](https://github.com/nothoov/xOCD/releases/tag/2.1.5). For any other version, use the hash on its own release page.
 
 ### Changing themes
 
-The location of controls varies by theme. **Ctrl+K** works across layouts. Under **Settings → General → Choose theme**, preview any of the six built-in themes and choose **Apply theme**. **Cancel** leaves the current theme in place. The main window remembers its size, position and maximized state, adjusting to the available monitor area when you reopen it.
+Open **Settings → General → Theme**. Select **Choose theme** to preview one of the [six dashboards](../README.md#themes). Choose **Apply theme** to save it or **Cancel** to keep the current look.
+
+Use **UI scale** below the theme button to choose **80%, 85%, 90%, 100%, 110%, 125% or 150%**. The default is **100%**. xOCD saves the selection automatically. Small windows can limit the applied size so controls still fit. You can also press **Ctrl+K** and search for **Interface size**.
+
+![Day Drifter Settings with UI scale below Choose theme and the review switch under Window & controls](../assets/settings.png)
+
+xOCD remembers window size, position and maximized state, adjusting to the available monitor area when you reopen it.
 
 <details>
 <summary>See the theme picker and Command Center dashboard</summary>
@@ -95,7 +102,13 @@ Open **Tuning** or **Dashboard**, depending on your theme. Enable one control, e
 
 ### Review changes before applying
 
-Open **Ctrl+K → Pending changes** and check the selected GPU and the values you intend to apply. To change a single control, right-click its row and choose **Apply this control** or **Reset this control to default**. Unrelated edits stay pending.
+Turn on **Settings → General → Window & controls → Review changes before applying** to see a summary before applying dashboard edits. It starts off and remembers your choice. You can also press **Ctrl+K** and search for **Review changes before applying**.
+
+![Review changes showing core clock offset and power limit in Day Drifter](../assets/review-changes.png)
+
+Read across each row. **Applied** is the last setting xOCD applied, **Pending** is your edit and **Last readback** is the last value reported by the GPU. Select **Cancel** to keep editing or **Apply changes** to proceed.
+
+You can inspect **Ctrl+K → Pending changes** at any time. To change just one control, right-click its row and choose **Apply this control** or **Reset this control to default**. Unrelated edits stay pending. Turning off the optional review leaves required warnings in place.
 
 **Reset all takes effect immediately.** Some themes label it **Reset**. It requests driver defaults for live controls and supported curves on the selected GPU. It leaves BIOS overrides in place. To reverse a firmware change, use [XOC Limits](#cancel-or-restore).
 
@@ -152,7 +165,7 @@ Leave **1.00** on an unmodified GPU. If a hardware shunt modification makes the 
 2. Enter the known correction factor from **1.00** to **10.00** with up to two decimal places and press **Enter**. Turning the switch off restores the original readings and keeps your factor for later.
 3. Check the multiplier in the window title. For example, a factor of **2.00** displays a supported 90 W reading as 180 W. You can also open **Ctrl+K → Shunt multiplier** to enter a factor directly.
 
-![General settings, including Window & controls and the start of Advanced tuning](../assets/settings.png)
+See [General settings](#changing-themes) for the location of **Advanced tuning**.
 
 The correction scales supported board power, input current, displayed power limits and session energy. Hardware limits, tuning requests, saved profiles, diagnostic reports, command-line output and the in-game OSD keep their original values.
 
@@ -160,11 +173,15 @@ The correction scales supported board power, input current, displayed power limi
 
 **Voltage curve** appears as **V/F Curve** in some themes. Select the rail and clock domain first. Each graph keeps its own draft. Use the mouse wheel to zoom, right-drag to pan and **F** to fit the graph. With a point selected, **Set point** stages a frequency and **Set offset** stages an offset for the selection.
 
+![Voltage and frequency curve with a selected point and point editing controls](../assets/voltage-curve.png)
+
 To compare ways to flatten a curve, select an editable point before the last one and open **Warming preview**. **Match tail** brings later points to the selected frequency. **Drop tail** applies a common downward offset within the supported bounds. The preview simulates warming and leaves your draft unchanged.
+
+![Warming preview comparing Drop tail and Match tail](../assets/warming-preview.png)
 
 The editor’s **Apply** submits the selected curve. Pressing **Enter** in a point-frequency or offset field can also apply it. **Discard** leaves the applied curve in place. **Reset V/F curve** immediately removes the selected curve’s per-point offsets.
 
-**Lock voltage point** and **Maximum clock** act immediately. A cap limits the upper frequency and still allows boost below that limit.
+**Lock voltage point** and **Maximum clock** act immediately. A cap limits the upper frequency and still allows boost below that limit. The suggested cap uses an available curve point at or below the verified base clock. If the base clock is unavailable, check whether xOCD labels the suggestion as an estimate.
 
 ### Fan curves
 
@@ -227,6 +244,8 @@ After saving and restarting the GPU or Windows, check the active offset in **XOC
 ## Profiles
 
 Profiles belong to the selected GPU and VBIOS. After verifying the applied settings, open **Settings → Profiles**, enter a name and choose **Save current profile**. Saving records applied values and leaves pending edits separate. Check **Include V/F curves** if available and you want to save the curve points.
+
+![The profile selector with sample profiles for different workloads](../assets/profiles.png)
 
 To rename a profile, select it under **Saved profile**, fill in **New name for selected profile** and choose **Rename**.
 
@@ -338,7 +357,13 @@ On matching RTX 5090 and Ai1600TS systems, **Monitor 218 (GPU)** may appear for 
 
 In **Settings → General → Per-pin current warning**, turn on **Enable per-pin warning** and set **Warning threshold (A)**. You can enable an on-screen warning and sound. **Current spread (A)** and **Voltage spread (mV)**, where available, compare the highest and lowest readings on one connector. Set a spread to zero to disable that check. Collapsing the per-pin display leaves monitoring and warnings active.
 
-If available, **Test countdown** previews the 30-second shutdown countdown without arming it. **Arm shutdown…** is a separate, session-only action. It requires warnings to be enabled, six fresh current readings per monitored connector and a polling interval of 3,000 ms or less. Once armed, a sustained high pin current can trigger a Windows shutdown. Choose **Disarm shutdown** to turn it off.
+![Per-pin warning for a simulated connector](../assets/per-pin-warning.png)
+
+To check the warning window, choose **Test countdown** under **Settings → General → Per-pin current warning** when available. The preview runs for 30 seconds in the current theme. Select **Cancel preview**, press **Enter** or **Esc**, or let it finish. The preview cannot request a shutdown.
+
+![Per-pin shutdown preview with 30 seconds remaining](../assets/countdown-preview.png)
+
+**Arm shutdown…** is a separate, session-only action. It requires warnings to be enabled, six fresh current readings per monitored connector and a polling interval of 3,000 ms or less. Once armed, a sustained high pin current can trigger a Windows shutdown. Choose **Disarm shutdown** to turn it off.
 
 ## Overseer
 
@@ -364,7 +389,7 @@ Before removing the app, disable any startup profile, return software-controlled
 | Board power differs from the OSD or a report | Check the selected GPU’s [shunt multiplier](#shunt-multiplier). Set it to **1.00** to compare unscaled readings. |
 | A profile is missing or a slot looks empty | Check the selected GPU and VBIOS, then the saved names under **Settings → Profiles**. An assigned slot stages changes when clicked. |
 | A command reports an unavailable control | Run `--list-gpus`, then `--controls` for that adapter. Check field units and use `--dry-run` before retrying. |
-| The update didn’t appear after restarting | Check which copy your shortcut opens. [Verify its file version and SHA-256](#verify-your-copy), then [update manually](#manual-update) if needed. |
+| The update didn’t appear after restarting | Check the file location in your shortcut and the version under **More**. See [manual update](#manual-update) if the updater could not replace the file. |
 | Readings show dashes | Check **Pause live telemetry**, **Pause in background**, the search field, **Favorites** and **Hidden**. Resume polling and wait for a fresh sample. |
 | The GPU goes offline | Wait for reconnection. Press **F5** to refresh controls. Verify the selected GPU and review retained edits before applying anything. |
 | The driver resets or the screen goes black after a change | Stop the test. After recovery, bypass any startup profile and inspect the active settings. If xOCD says restoration could not be verified, follow its restart prompt before further tuning. |
